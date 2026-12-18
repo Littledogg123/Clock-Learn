@@ -1,0 +1,1708 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="時鐘賽車" />
+  <meta name="theme-color" content="#e0f2fe" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='100%25' stop-color='%23fb923c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='24' fill='url(%23g)'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%23334155'/%3E%3Ccircle cx='50' cy='50' r='22' fill='%23fff'/%3E%3Cpath d='M50 50 L50 32' stroke='%23ef4444' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M50 50 L62 50' stroke='%232563eb' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='50' cy='50' r='5' fill='%23facc15' stroke='%230f172a' stroke-width='2'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f43f5e'/%3E%3Cstop offset='100%25' stop-color='%23fb923c'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='180' height='180' fill='url(%23g)'/%3E%3Ccircle cx='90' cy='90' r='62' fill='%23334155' stroke='%23fff' stroke-width='6'/%3E%3Ccircle cx='90' cy='90' r='40' fill='%23fff'/%3E%3Cpath d='M90 90 L90 56' stroke='%23ef4444' stroke-width='9' stroke-linecap='round'/%3E%3Cpath d='M90 90 L114 90' stroke='%232563eb' stroke-width='10' stroke-linecap='round'/%3E%3Ccircle cx='90' cy='90' r='9' fill='%23facc15' stroke='%230f172a' stroke-width='3'/%3E%3C/svg%3E" />
+  <title>小小賽車手：時鐘跑圈大冒險</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Hiragino Sans GB", "Microsoft JhengHei", "Noto Sans TC", "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #e0f2fe 0%, #fef9c3 50%, #fce7f3 100%);
+      background-attachment: fixed;
+      color: #1e293b;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+      padding-left: env(safe-area-inset-left);
+      padding-right: env(safe-area-inset-right);
+      overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      cursor: pointer;
+    }
+    button:disabled {
+      cursor: not-allowed;
+    }
+
+    /* Layout Helpers */
+    .max-w-5xl { max-width: 64rem; }
+    .max-w-sm { max-width: 24rem; }
+    .max-w-\[460px\] { max-width: 460px; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+
+    .p-1\.5 { padding: 0.375rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+
+    .w-full { width: 100%; }
+    .w-10 { width: 2.5rem; }
+    .w-9 { width: 2.25rem; }
+    .w-7 { width: 1.75rem; }
+    .w-2\.5 { width: 0.625rem; }
+    .h-full { height: 100%; }
+    .h-10 { height: 2.5rem; }
+    .h-9 { height: 2.25rem; }
+    .h-7 { height: 1.75rem; }
+    .h-2\.5 { height: 0.625rem; }
+    .min-h-\[48px\] { min-height: 48px; }
+    .aspect-square { aspect-ratio: 1 / 1; }
+
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .hidden { display: none !important; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .items-baseline { align-items: baseline; }
+    .justify-center { justify-content: center; }
+    .justify-between { justify-content: space-between; }
+
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-4 { gap: 1rem; }
+
+    .relative { position: relative; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; }
+
+    /* Typography */
+    .text-center { text-align: center; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-\[11px\] { font-size: 11px; line-height: 1.25; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    .text-4xl { font-size: 2.25rem; line-height: 2.5rem; }
+    .text-6xl { font-size: 3.75rem; line-height: 1; }
+
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .font-black { font-weight: 900; }
+    .leading-tight { line-height: 1.25; }
+    .tracking-wide { letter-spacing: 0.025em; }
+
+    /* Colors - Text */
+    .text-white { color: #ffffff; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; }
+    .text-slate-700 { color: #334155; }
+    .text-slate-800 { color: #1e293b; }
+    .text-sky-100 { color: #e0f2fe; }
+    .text-sky-400 { color: #38bdf8; }
+    .text-sky-800 { color: #075985; }
+    .text-blue-600 { color: #2563eb; }
+    .text-blue-700 { color: #1d4ed8; }
+    .text-blue-900 { color: #1e3a8a; }
+    .text-rose-400 { color: #fb7185; }
+    .text-rose-600 { color: #e11d48; }
+    .text-rose-700 { color: #be123c; }
+    .text-rose-800 { color: #9f1239; }
+    .text-rose-900 { color: #881337; }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-amber-700 { color: #b45309; }
+    .text-amber-800 { color: #92400e; }
+    .text-amber-950 { color: #451a03; }
+    .text-emerald-700 { color: #047857; }
+    .text-emerald-900 { color: #064e3b; }
+    .text-emerald-950 { color: #022c22; }
+    .text-indigo-800 { color: #3730a3; }
+
+    /* Colors - Background */
+    .bg-white { background-color: #ffffff; }
+    .bg-white\/15 { background-color: rgba(255, 255, 255, 0.15); }
+    .bg-white\/20 { background-color: rgba(255, 255, 255, 0.2); }
+    .bg-white\/25 { background-color: rgba(255, 255, 255, 0.25); }
+    .bg-white\/85 { background-color: rgba(255, 255, 255, 0.85); }
+    .bg-white\/90 { background-color: rgba(255, 255, 255, 0.9); }
+    .bg-white\/95 { background-color: rgba(255, 255, 255, 0.95); }
+    .bg-slate-100 { background-color: #f1f5f9; }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/60 { background-color: rgba(15, 23, 42, 0.6); }
+    .bg-sky-100 { background-color: #e0f2fe; }
+    .bg-sky-500 { background-color: #0ea5e9; }
+    .bg-blue-50 { background-color: #eff6ff; }
+    .bg-blue-600 { background-color: #2563eb; }
+    .bg-rose-50 { background-color: #fff1f2; }
+    .bg-rose-100 { background-color: #ffe4e6; }
+    .bg-rose-500 { background-color: #f43f5e; }
+    .bg-amber-50 { background-color: #fffbeb; }
+    .bg-amber-100 { background-color: #fef3c7; }
+    .bg-amber-300 { background-color: #fcd34d; }
+    .bg-amber-400 { background-color: #fbbf24; }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-emerald-50 { background-color: #ecfdf5; }
+    .bg-emerald-100 { background-color: #d1fae5; }
+    .bg-emerald-400 { background-color: #34d399; }
+    .bg-emerald-500 { background-color: #10b981; }
+    .bg-indigo-100 { background-color: #e0e7ff; }
+    .bg-violet-500 { background-color: #8b5cf6; }
+
+    .bg-gradient-to-br.from-rose-500.to-orange-400 {
+      background-image: linear-gradient(to bottom right, #f43f5e, #fb923c);
+    }
+    .bg-gradient-to-br.from-indigo-600.to-sky-500 {
+      background-image: linear-gradient(to bottom right, #4f46e5, #0ea5e9);
+    }
+
+    /* Borders & Radius */
+    .border { border: 1px solid #e2e8f0; }
+    .border-2 { border: 2px solid #e2e8f0; }
+    .border-4 { border: 4px solid #e2e8f0; }
+    .border-b-4 { border-bottom-width: 4px; border-bottom-style: solid; }
+    .border-white { border-color: #ffffff; }
+    .border-white\/25 { border-color: rgba(255, 255, 255, 0.25); }
+    .border-slate-200 { border-color: #e2e8f0; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-sky-100 { border-color: #e0f2fe; }
+    .border-sky-200 { border-color: #bae6fd; }
+    .border-sky-300 { border-color: #7dd3fc; }
+    .border-blue-200 { border-color: #bfdbfe; }
+    .border-rose-200 { border-color: #fecdd3; }
+    .border-amber-100 { border-color: #fef3c7; }
+    .border-amber-200 { border-color: #fde68a; }
+    .border-amber-300 { border-color: #fcd34d; }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-emerald-200 { border-color: #a7f3d0; }
+    .border-emerald-400 { border-color: #34d399; }
+    .border-emerald-600 { border-color: #059669; }
+    .border-indigo-200 { border-color: #c7d2fe; }
+    .border-indigo-300 { border-color: #a5b4fc; }
+
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-3xl { border-radius: 1.5rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    /* Effects & Shadows */
+    .shadow-sm { box-shadow: 0 1px 2px 0 rgba(15, 23, 42, 0.05); }
+    .shadow { box-shadow: 0 1px 3px 0 rgba(15, 23, 42, 0.1), 0 1px 2px -1px rgba(15, 23, 42, 0.1); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(15, 23, 42, 0.1), 0 2px 4px -2px rgba(15, 23, 42, 0.1); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(15, 23, 42, 0.1), 0 4px 6px -4px rgba(15, 23, 42, 0.1); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.25); }
+    .shadow-inner { box-shadow: inset 0 2px 4px 0 rgba(15, 23, 42, 0.06); }
+
+    .opacity-50 { opacity: 0.5; }
+    .opacity-75 { opacity: 0.75; }
+    .scale-110 { transform: scale(1.1); }
+
+    .backdrop-blur-sm { backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); }
+    .backdrop-blur-md { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+    .transition-all { transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
+    .transition-transform { transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1); }
+    .duration-300 { transition-duration: 0.3s; }
+
+    /* Hover States */
+    .hover\:bg-amber-200:hover { background-color: #fde68a; }
+    .hover\:bg-amber-600:hover { background-color: #d97706; }
+    .hover\:bg-emerald-300:hover { background-color: #6ee7b7; }
+    .hover\:bg-emerald-600:hover { background-color: #059669; }
+    .hover\:bg-indigo-200:hover { background-color: #c7d2fe; }
+    .hover\:bg-rose-200:hover { background-color: #fecdd3; }
+    .hover\:bg-sky-200:hover { background-color: #bae6fd; }
+    .hover\:bg-slate-200:hover { background-color: #e2e8f0; }
+    .hover\:bg-white\/35:hover { background-color: rgba(255, 255, 255, 0.35); }
+    .hover\:scale-110:hover { transform: scale(1.1); }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .sm\:px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .sm\:py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+      .sm\:p-4 { padding: 1rem; }
+      .sm\:p-5 { padding: 1.25rem; }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:justify-between { justify-content: space-between; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:text-lg { font-size: 1.125rem; line-height: 1.75rem; }
+      .sm\:text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+      .sm\:text-3xl { font-size: 1.875rem; line-height: 2.25rem; }
+      .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+    }
+
+    @media (min-width: 768px) {
+      .md\:inline { display: inline; }
+    }
+
+    @media (min-width: 1024px) {
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+    }
+
+    /* Custom Game Styles */
+    .track-canvas {
+      touch-action: none;
+      cursor: grab;
+    }
+    .track-canvas:active {
+      cursor: grabbing;
+    }
+
+    .btn-bouncy {
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, background-color 0.15s ease;
+    }
+    .btn-bouncy:active {
+      transform: scale(0.95) translateY(2px);
+    }
+
+    .digital-font {
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+
+    @keyframes pulseSoft {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+    .animate-pulse-soft {
+      animation: pulseSoft 2s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="text-slate-800">
+  <div class="max-w-5xl mx-auto px-3 sm:px-5 py-3 sm:py-4 flex flex-col gap-3">
+    <!-- Top Header -->
+    <header class="bg-white/90 backdrop-blur-md rounded-2xl shadow-sm border-2 border-sky-100 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-rose-500 to-orange-400 flex items-center justify-center text-white text-xl shadow-md">
+          🏎️
+        </div>
+        <div>
+          <h1 class="text-lg sm:text-xl font-black text-slate-800 leading-tight">小小賽車手：時鐘跑圈大冒險</h1>
+          <p class="text-xs text-slate-500 font-medium">用手拉住賽車跑圈圈，一邊賽車一邊學睇時鐘！</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button id="btn-toggle-minutes" type="button" class="btn-bouncy px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-amber-100 text-amber-800 border border-amber-300 hover:bg-amber-200 flex items-center gap-1.5" title="顯示或隱藏外圈分鐘數字">
+          <span>🔢</span>
+          <span id="lbl-minutes-toggle">分鐘提示：開</span>
+        </button>
+        <button id="btn-toggle-sound" type="button" class="btn-bouncy px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-100 text-sky-800 border border-sky-300 hover:bg-sky-200 flex items-center gap-1.5" title="開關音效">
+          <span id="icon-sound">🔊</span>
+          <span id="lbl-sound">音效開</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mode Switcher Bar -->
+    <nav class="bg-white/85 backdrop-blur-md rounded-2xl p-1.5 shadow-sm border-2 border-white flex flex-wrap gap-1.5 justify-center sm:justify-between items-center">
+      <div class="flex flex-wrap gap-1.5 justify-center" role="tablist" aria-label="遊戲模式">
+        <button data-mode="free" type="button" class="mode-btn btn-bouncy px-3.5 py-2 rounded-xl text-sm font-extrabold transition-all bg-sky-500 text-white shadow">
+          🎮 自由練車
+        </button>
+        <button data-mode="easy" type="button" class="mode-btn btn-bouncy px-3.5 py-2 rounded-xl text-sm font-extrabold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+          ⭐ 初級（整點）
+        </button>
+        <button data-mode="medium" type="button" class="mode-btn btn-bouncy px-3.5 py-2 rounded-xl text-sm font-extrabold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+          ⭐⭐ 中級（半點）
+        </button>
+        <button data-mode="hard" type="button" class="mode-btn btn-bouncy px-3.5 py-2 rounded-xl text-sm font-extrabold transition-all bg-slate-100 text-slate-600 hover:bg-slate-200">
+          🏆 高級（每5分鐘）
+        </button>
+      </div>
+
+      <!-- Car Color Picker -->
+      <div class="flex items-center gap-1.5 px-2">
+        <span class="text-xs font-bold text-slate-500 hidden md:inline">揀賽車：</span>
+        <button data-car="red" type="button" class="car-btn w-7 h-7 rounded-full bg-rose-500 border-2 border-slate-800 scale-110 shadow transition-transform" aria-label="紅色賽車" title="紅色閃電"></button>
+        <button data-car="yellow" type="button" class="car-btn w-7 h-7 rounded-full bg-amber-400 border-2 border-white shadow transition-transform hover:scale-110" aria-label="黃色賽車" title="黃色超跑"></button>
+        <button data-car="purple" type="button" class="car-btn w-7 h-7 rounded-full bg-violet-500 border-2 border-white shadow transition-transform hover:scale-110" aria-label="紫色賽車" title="紫色火箭"></button>
+        <button data-car="green" type="button" class="car-btn w-7 h-7 rounded-full bg-emerald-500 border-2 border-white shadow transition-transform hover:scale-110" aria-label="綠色賽車" title="綠色戰車"></button>
+      </div>
+    </nav>
+
+    <!-- Main Interactive Workspace -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <!-- Left: Interactive Clock Racetrack Canvas -->
+      <section class="lg:col-span-7 bg-white/95 rounded-3xl shadow-md border-2 border-sky-100 p-3 sm:p-4 flex flex-col items-center">
+        <!-- Quick Legend -->
+        <div class="w-full flex flex-wrap items-center justify-between gap-2 mb-2 px-1">
+          <div class="flex items-center gap-3 text-xs sm:text-sm font-bold">
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+              長針（賽車）：分鐘
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
+              <span class="w-2.5 h-2.5 rounded-full bg-blue-600"></span>
+              短針（藍箭頭）：小時
+            </span>
+          </div>
+          <span id="lap-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-extrabold">
+            🏁 已跑圈數：0 圈
+          </span>
+        </div>
+
+        <!-- Responsive Square Canvas Container -->
+        <div id="canvas-wrapper" class="relative w-full max-w-[460px] aspect-square flex items-center justify-center">
+          <canvas id="clock-canvas" class="track-canvas w-full h-full block"></canvas>
+        </div>
+
+        <p class="mt-2 text-xs sm:text-sm text-slate-500 font-semibold text-center">
+          💡 提示：用手指或滑鼠<strong>拉住紅色賽車</strong>沿住賽道跑圈！每跑完 1 圈（過 12），藍色短針就會行前 1 個鐘！
+        </p>
+      </section>
+
+      <!-- Right: Dashboard / Mission Panel -->
+      <section class="lg:col-span-5 flex flex-col gap-3">
+        <!-- Challenge Mission Card (Hidden in Free Mode) -->
+        <div id="mission-card" class="hidden bg-gradient-to-br from-indigo-600 to-sky-500 text-white rounded-3xl shadow-lg p-4 sm:p-5 border-2 border-indigo-300">
+          <div class="flex items-center justify-between mb-2">
+            <span id="mission-level-badge" class="px-3 py-1 rounded-full bg-white/20 text-xs font-extrabold tracking-wide">
+              ⭐ 初級賽道
+            </span>
+            <div class="flex items-center gap-2 text-sm font-black">
+              <span>第 <span id="mission-q-num">1</span> / 8 題</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-amber-950 shadow-sm">
+                ⭐ <span id="mission-score">0</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 bg-white/25 rounded-full overflow-hidden mb-3">
+            <div id="mission-progress-bar" class="h-full bg-amber-300 rounded-full transition-all duration-300" style="width: 12.5%"></div>
+          </div>
+
+          <div class="bg-white/15 backdrop-blur-sm rounded-2xl p-3.5 text-center border border-white/25">
+            <p class="text-xs sm:text-sm font-bold text-sky-100 mb-1">🏁 請把賽車開到指定時間：</p>
+            <div class="flex items-center justify-center gap-3">
+              <div id="target-time-zh" class="text-2xl sm:text-3xl font-black tracking-wide">三點正</div>
+              <button id="btn-speak-target" type="button" class="btn-bouncy w-9 h-9 rounded-full bg-white/25 hover:bg-white/35 flex items-center justify-center text-lg" title="讀出題目">
+                🔊
+              </button>
+            </div>
+            <div id="target-time-digital" class="digital-font text-xl sm:text-2xl font-extrabold text-amber-200 mt-0.5">03:00</div>
+          </div>
+
+          <!-- Feedback Box -->
+          <div id="feedback-box" class="mt-3 min-h-[48px] rounded-2xl bg-white/95 text-slate-700 px-3.5 py-2.5 text-sm font-bold flex items-center justify-center text-center shadow-inner">
+            拉動賽車調好時鐘，然後按下面綠色掣衝過終點！
+          </div>
+
+          <!-- Check Answer & Skip/Hint Buttons -->
+          <div class="mt-3 flex gap-2">
+            <button id="btn-check-answer" type="button" class="btn-bouncy flex-1 py-3 px-4 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-emerald-950 font-black text-base sm:text-lg shadow-md border-b-4 border-emerald-600 flex items-center justify-center gap-2">
+              <span>🏁</span>
+              <span>衝過終點！檢查答案</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Current Clock Display Card -->
+        <div class="bg-white/95 rounded-3xl shadow-md border-2 border-amber-100 p-4 sm:p-5">
+          <div class="flex items-center justify-between mb-2">
+            <h2 class="text-sm font-extrabold text-slate-500 flex items-center gap-1.5">
+              <span>🕒</span>
+              <span id="live-clock-title">現在賽車時鐘顯示</span>
+            </h2>
+            <button id="btn-speak-current" type="button" class="btn-bouncy px-3 py-1 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-extrabold flex items-center gap-1">
+              <span>🗣️</span>
+              <span>讀出來</span>
+            </button>
+          </div>
+
+          <div class="bg-slate-900 rounded-2xl p-4 text-center shadow-inner border-4 border-slate-700">
+            <div class="flex items-baseline justify-center gap-1 digital-font">
+              <span id="digital-hour" class="text-4xl sm:text-5xl font-black text-sky-400">12</span>
+              <span class="text-4xl sm:text-5xl font-black text-slate-400">:</span>
+              <span id="digital-minute" class="text-4xl sm:text-5xl font-black text-rose-400">00</span>
+            </div>
+            <div id="chinese-time" class="mt-1.5 text-lg sm:text-xl font-black text-amber-300">十二點正</div>
+          </div>
+
+          <!-- Visual Breakdown for Kids -->
+          <div class="grid grid-cols-2 gap-2.5 mt-3">
+            <div class="rounded-2xl bg-blue-50 border border-blue-200 p-2.5 text-center">
+              <div class="text-xs font-bold text-blue-600">藍色短針（時針）</div>
+              <div id="explain-hour" class="text-base sm:text-lg font-black text-blue-900 mt-0.5">指住 12 點</div>
+            </div>
+            <div class="rounded-2xl bg-rose-50 border border-rose-200 p-2.5 text-center">
+              <div class="text-xs font-bold text-rose-600">紅色賽車（分針）</div>
+              <div id="explain-minute" class="text-base sm:text-lg font-black text-rose-900 mt-0.5">起點 12（00分）</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Free-Play Controls Card (Shown in Free Mode) -->
+        <div id="free-controls-card" class="bg-white/95 rounded-3xl shadow-md border-2 border-sky-100 p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-slate-700">🚦 賽車控制台</h2>
+            <button id="btn-auto-drive" type="button" class="btn-bouncy px-3.5 py-1.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white text-xs sm:text-sm font-extrabold shadow-sm flex items-center gap-1.5">
+              <span id="icon-auto">▶</span>
+              <span id="lbl-auto">自動跑圈示範</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button data-step="5" type="button" class="step-btn btn-bouncy py-2 px-1.5 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-800 font-extrabold text-xs sm:text-sm border border-rose-200 leading-tight">
+              +5 分鐘<span class="block text-[11px] font-bold opacity-75">行 1 格</span>
+            </button>
+            <button data-step="15" type="button" class="step-btn btn-bouncy py-2 px-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-800 font-extrabold text-xs sm:text-sm border border-amber-200 leading-tight">
+              +15 分鐘<span class="block text-[11px] font-bold opacity-75">四分一圈</span>
+            </button>
+            <button data-step="30" type="button" class="step-btn btn-bouncy py-2 px-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-extrabold text-xs sm:text-sm border border-sky-200 leading-tight">
+              +半圈<span class="block text-[11px] font-bold opacity-75">30 分鐘</span>
+            </button>
+            <button data-step="60" type="button" class="step-btn btn-bouncy py-2 px-1.5 rounded-xl bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-extrabold text-xs sm:text-sm border border-indigo-200 leading-tight">
+              +1 圈<span class="block text-[11px] font-bold opacity-75">1 小時</span>
+            </button>
+          </div>
+
+          <button id="btn-reset-clock" type="button" class="btn-bouncy w-full py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs sm:text-sm border border-slate-200">
+            🔄 返去起點（12:00）並重設圈數
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Grand Prix Victory Modal -->
+  <div id="victory-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl border-4 border-amber-300">
+      <div class="text-6xl mb-2 animate-pulse-soft">🏆</div>
+      <h2 class="text-2xl font-black text-slate-800">恭喜你奪得冠軍！</h2>
+      <p id="victory-summary" class="text-sm font-bold text-slate-600 mt-2">
+        你成功完成全部 8 條時鐘賽道任務，係真正嘅小小時間賽車手！
+      </p>
+      <div class="my-4 py-3 px-4 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-center justify-center gap-2">
+        <span class="text-2xl">⭐</span>
+        <span class="text-2xl font-black text-amber-700" id="victory-score-text">160 分</span>
+      </div>
+      <div class="flex flex-col gap-2">
+        <button id="btn-play-again" type="button" class="btn-bouncy w-full py-3 rounded-2xl bg-emerald-500 hover:bg-emerald-600 text-white font-black text-base shadow-md">
+          🏎️ 再挑戰一次
+        </button>
+        <button id="btn-back-free" type="button" class="btn-bouncy w-full py-2.5 rounded-2xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+          返回自由練車
+        </button>
+      </div>
+    </div>
+  </div>
+
+    <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+  <script>
+    (function () {
+      'use strict';
+
+      // Built-in zero-dependency confetti celebration engine
+      const confettiCanvas = document.getElementById('confetti-canvas');
+      const confettiCtx = confettiCanvas ? confettiCanvas.getContext('2d') : null;
+      let confettiParticles = [];
+      let confettiRafId = null;
+
+      function launchConfetti(opts) {
+        if (!confettiCanvas || !confettiCtx) return;
+        const count = (opts && opts.particleCount) || 70;
+        const originY = (opts && opts.origin && opts.origin.y) || 0.6;
+        const w = window.innerWidth;
+        const h = window.innerHeight;
+        confettiCanvas.width = w;
+        confettiCanvas.height = h;
+        const colors = ['#ef4444', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899', '#facc15'];
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.4;
+          const speed = 6 + Math.random() * 10;
+          confettiParticles.push({
+            x: w * 0.5 + (Math.random() - 0.5) * 80,
+            y: h * originY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed - 2,
+            size: 6 + Math.random() * 6,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * Math.PI * 2,
+            vrot: (Math.random() - 0.5) * 0.25,
+            gravity: 0.28,
+            life: 1,
+            decay: 0.008 + Math.random() * 0.008
+          });
+        }
+        if (!confettiRafId) {
+          animateConfetti();
+        }
+      }
+
+      function animateConfetti() {
+        if (!confettiCtx) return;
+        const w = confettiCanvas.width;
+        const h = confettiCanvas.height;
+        confettiCtx.clearRect(0, 0, w, h);
+        confettiParticles = confettiParticles.filter(function (p) { return p.life > 0 && p.y < h + 30; });
+        confettiParticles.forEach(function (p) {
+          p.vy += p.gravity;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vx *= 0.99;
+          p.rot += p.vrot;
+          p.life -= p.decay;
+          confettiCtx.save();
+          confettiCtx.globalAlpha = Math.max(0, p.life);
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate(p.rot);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.size / 2, -p.size * 0.35, p.size, p.size * 0.7);
+          confettiCtx.restore();
+        });
+        if (confettiParticles.length > 0) {
+          confettiRafId = requestAnimationFrame(animateConfetti);
+        } else {
+          confettiCtx.clearRect(0, 0, w, h);
+          confettiRafId = null;
+        }
+      }
+
+
+      // ==========================================
+      // 1. State & Configuration
+      // ==========================================
+      const TOTAL_QUESTIONS = 8;
+      const CAR_THEMES = {
+        red:    { body: '#ef4444', dark: '#b91c1c', stripe: '#fef08a', glow: 'rgba(239,68,68,0.35)', name: '紅色閃電' },
+        yellow: { body: '#f59e0b', dark: '#b45309', stripe: '#ffffff', glow: 'rgba(245,158,11,0.35)', name: '黃色超跑' },
+        purple: { body: '#8b5cf6', dark: '#5b21b6', stripe: '#fde047', glow: 'rgba(139,92,246,0.35)', name: '紫色火箭' },
+        green:  { body: '#10b981', dark: '#047857', stripe: '#fef08a', glow: 'rgba(16,185,129,0.35)', name: '綠色戰車' }
+      };
+
+      const state = {
+        mode: 'free',          // 'free' | 'easy' | 'medium' | 'hard'
+        carColor: 'red',
+        showMinuteHints: true,
+        soundEnabled: true,
+
+        // Continuous minutes on a 12-hour dial (0 = 12:00, 60 = 1:00, 720 = 12:00 again)
+        // Can grow beyond 720 or go negative so lap counting is smooth
+        rawMinutes: 0,
+        laps: 0,
+        lastLapIndex: 0,
+
+        // Dragging state
+        draggingTarget: null,  // 'minute' | 'hour' | null
+        lastAngle: 0,
+        dragDirection: 1,      // 1 = clockwise, -1 = counterclockwise
+        lastTickMinute: 0,
+        tireTrail: [],         // Recent car positions for visual speed trail
+
+        // Auto-drive demo state (in Free Mode)
+        autoDriving: false,
+        autoFrameId: null,
+        lastFrameTime: 0,
+
+        // Challenge mode state
+        questionIndex: 0,
+        score: 0,
+        targetHour: 3,         // 1..12
+        targetMinute: 0,       // 0..55
+        attemptsOnCurrent: 0,
+        showTargetBeacon: false,
+        isCelebrating: false,
+        nextQuestionTimer: null,
+        celebratePulse: 0
+      };
+
+      // ==========================================
+      // 2. DOM Elements
+      // ==========================================
+      const canvas = document.getElementById('clock-canvas');
+      const ctx = canvas.getContext('2d');
+      const canvasWrapper = document.getElementById('canvas-wrapper');
+
+      const elLapBadge = document.getElementById('lap-badge');
+      const elDigitalHour = document.getElementById('digital-hour');
+      const elDigitalMinute = document.getElementById('digital-minute');
+      const elChineseTime = document.getElementById('chinese-time');
+      const elExplainHour = document.getElementById('explain-hour');
+      const elExplainMinute = document.getElementById('explain-minute');
+      const elLiveClockTitle = document.getElementById('live-clock-title');
+
+      const elMissionCard = document.getElementById('mission-card');
+      const elMissionLevelBadge = document.getElementById('mission-level-badge');
+      const elMissionQNum = document.getElementById('mission-q-num');
+      const elMissionScore = document.getElementById('mission-score');
+      const elMissionProgressBar = document.getElementById('mission-progress-bar');
+      const elTargetTimeZh = document.getElementById('target-time-zh');
+      const elTargetTimeDigital = document.getElementById('target-time-digital');
+      const elFeedbackBox = document.getElementById('feedback-box');
+      const btnCheckAnswer = document.getElementById('btn-check-answer');
+      const btnSpeakTarget = document.getElementById('btn-speak-target');
+
+      const elFreeControls = document.getElementById('free-controls-card');
+      const btnAutoDrive = document.getElementById('btn-auto-drive');
+      const iconAuto = document.getElementById('icon-auto');
+      const lblAuto = document.getElementById('lbl-auto');
+      const btnResetClock = document.getElementById('btn-reset-clock');
+      const btnSpeakCurrent = document.getElementById('btn-speak-current');
+
+      const btnToggleMinutes = document.getElementById('btn-toggle-minutes');
+      const lblMinutesToggle = document.getElementById('lbl-minutes-toggle');
+      const btnToggleSound = document.getElementById('btn-toggle-sound');
+      const iconSound = document.getElementById('icon-sound');
+      const lblSound = document.getElementById('lbl-sound');
+
+      const elVictoryModal = document.getElementById('victory-modal');
+      const elVictorySummary = document.getElementById('victory-summary');
+      const elVictoryScoreText = document.getElementById('victory-score-text');
+      const btnPlayAgain = document.getElementById('btn-play-again');
+      const btnBackFree = document.getElementById('btn-back-free');
+
+      const modeButtons = document.querySelectorAll('.mode-btn');
+      const carButtons = document.querySelectorAll('.car-btn');
+      const stepButtons = document.querySelectorAll('.step-btn');
+
+      // ==========================================
+      // 3. Web Audio API Synthesized Sound Effects
+      // ==========================================
+      let audioCtx = null;
+
+      function ensureAudio() {
+        if (!state.soundEnabled) return null;
+        if (!audioCtx) {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) {
+            audioCtx = new AudioContextClass();
+          }
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(function () {});
+        }
+        return audioCtx;
+      }
+
+      function playTickSound(isMajor) {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = isMajor ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(isMajor ? 620 : 380, ac.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(isMajor ? 420 : 260, ac.currentTime + 0.04);
+        gain.gain.setValueAtTime(isMajor ? 0.09 : 0.04, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + 0.05);
+      }
+
+      function playLapChime() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const notes = [523.25, 659.25, 783.99]; // C5, E5, G5
+        notes.forEach(function (freq, idx) {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          const t = ac.currentTime + idx * 0.06;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.11, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t);
+          osc.stop(t + 0.2);
+        });
+      }
+
+      function playSuccessFanfare() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach(function (freq, idx) {
+          const osc = ac.createOscillator();
+          const gain = ac.createGain();
+          const t = ac.currentTime + idx * 0.09;
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.16, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.35);
+          osc.connect(gain);
+          gain.connect(ac.destination);
+          osc.start(t);
+          osc.stop(t + 0.38);
+        });
+      }
+
+      function playRetrySound() {
+        const ac = ensureAudio();
+        if (!ac) return;
+        const osc = ac.createOscillator();
+        const gain = ac.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(320, ac.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(210, ac.currentTime + 0.22);
+        gain.gain.setValueAtTime(0.12, ac.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ac.currentTime + 0.24);
+        osc.connect(gain);
+        gain.connect(ac.destination);
+        osc.start();
+        osc.stop(ac.currentTime + 0.25);
+      }
+
+      function speakText(text) {
+        if (!state.soundEnabled) return;
+        if (!('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'zh-HK';
+          utter.rate = 0.92;
+          utter.pitch = 1.08;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {
+          // Ignore speech synthesis errors in restricted environments
+        }
+      }
+
+      // ==========================================
+      // 4. Time Formatting Helpers (Traditional Chinese)
+      // ==========================================
+      const ZH_DIGITS = ['零', '一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+
+      function minuteToChinese(m) {
+        if (m === 0) return '正';
+        if (m === 30) return '半';
+        if (m < 10) return '零' + ZH_DIGITS[m] + '分';
+        const tens = Math.floor(m / 10);
+        const ones = m % 10;
+        const tensStr = tens === 1 ? '十' : ZH_DIGITS[tens] + '十';
+        const onesStr = ones === 0 ? '' : ZH_DIGITS[ones];
+        return tensStr + onesStr + '分';
+      }
+
+      function formatChineseTime(h, m) {
+        const hourWord = h === 2 ? '兩' : ZH_DIGITS[h];
+        return hourWord + '點' + minuteToChinese(m);
+      }
+
+      function formatDigital(h, m) {
+        return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0');
+      }
+
+      function getNormalizedTime(rawMins) {
+        const rounded = Math.round(rawMins);
+        const mod720 = ((rounded % 720) + 720) % 720;
+        let hour = Math.floor(mod720 / 60);
+        if (hour === 0) hour = 12;
+        const minute = mod720 % 60;
+        return { hour: hour, minute: minute, mod720: mod720 };
+      }
+
+      // ==========================================
+      // 5. Canvas Sizing & Geometry
+      // ==========================================
+      let canvasSize = 420;
+      let cx = 210;
+      let cy = 210;
+      let radius = 190;
+
+      function resizeCanvas() {
+        const rect = canvasWrapper.getBoundingClientRect();
+        const size = Math.max(260, Math.floor(Math.min(rect.width, rect.height || rect.width)));
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        canvasSize = size;
+        canvas.width = Math.floor(size * dpr);
+        canvas.height = Math.floor(size * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        cx = size / 2;
+        cy = size / 2;
+        radius = size * 0.425;
+        drawClock();
+      }
+
+      function getMinuteCarPos(rawMins) {
+        const mod60 = ((rawMins % 60) + 60) % 60;
+        const angle = (mod60 / 60) * Math.PI * 2 - Math.PI / 2;
+        const trackR = radius * 0.84;
+        return {
+          x: cx + Math.cos(angle) * trackR,
+          y: cy + Math.sin(angle) * trackR,
+          angle: angle,
+          trackR: trackR
+        };
+      }
+
+      function getHourHandPos(rawMins) {
+        const mod720 = ((rawMins % 720) + 720) % 720;
+        const angle = (mod720 / 720) * Math.PI * 2 - Math.PI / 2;
+        const hourR = radius * 0.46;
+        return {
+          x: cx + Math.cos(angle) * hourR,
+          y: cy + Math.sin(angle) * hourR,
+          angle: angle,
+          hourR: hourR
+        };
+      }
+
+      // ==========================================
+      // 6. Drawing the Racing Track Clock
+      // ==========================================
+      function drawRacingCar(x, y, headingAngle, theme, scale) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(headingAngle);
+        ctx.scale(scale, scale);
+
+        // Soft shadow
+        ctx.fillStyle = 'rgba(15, 23, 42, 0.28)';
+        ctx.beginPath();
+        ctx.ellipse(2, 3, 21, 12, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Glow ring when dragging
+        if (state.draggingTarget === 'minute') {
+          ctx.fillStyle = theme.glow;
+          ctx.beginPath();
+          ctx.arc(0, 0, 26, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // 4 Black Racing Tires
+        ctx.fillStyle = '#0f172a';
+        const wheelPositions = [
+          [-13, -12, 9, 5],
+          [-13, 7, 9, 5],
+          [8, -11, 8, 4.5],
+          [8, 6.5, 8, 4.5]
+        ];
+        wheelPositions.forEach(function (w) {
+          ctx.beginPath();
+          ctx.roundRect(w[0], w[1], w[2], w[3], 2);
+          ctx.fill();
+        });
+
+        // Rear Spoiler Wing
+        ctx.fillStyle = theme.dark;
+        ctx.beginPath();
+        ctx.roundRect(-20, -10, 5, 20, 2);
+        ctx.fill();
+
+        // Main F1 Car Chassis
+        ctx.fillStyle = theme.body;
+        ctx.beginPath();
+        ctx.moveTo(22, 0);
+        ctx.quadraticCurveTo(16, -9, -15, -8.5);
+        ctx.lineTo(-17, 8.5);
+        ctx.quadraticCurveTo(16, 9, 22, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.lineWidth = 1.6;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+
+        // Racing Stripe
+        ctx.fillStyle = theme.stripe;
+        ctx.beginPath();
+        ctx.roundRect(-12, -2, 26, 4, 2);
+        ctx.fill();
+
+        // Driver Cockpit & Helmet
+        ctx.fillStyle = '#1e293b';
+        ctx.beginPath();
+        ctx.ellipse(-2, 0, 6.5, 4.8, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#f8fafc';
+        ctx.beginPath();
+        ctx.arc(-1, 0, 3.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Helmet Visor
+        ctx.fillStyle = '#0ea5e9';
+        ctx.beginPath();
+        ctx.arc(1, 0, 2.3, -Math.PI * 0.45, Math.PI * 0.45);
+        ctx.fill();
+
+        // Front Nose Wing
+        ctx.fillStyle = theme.dark;
+        ctx.beginPath();
+        ctx.roundRect(17, -8, 3.5, 16, 1.5);
+        ctx.fill();
+
+        ctx.restore();
+      }
+
+      function drawClock() {
+        ctx.clearRect(0, 0, canvasSize, canvasSize);
+
+        const outerGrassR = radius * 1.13;
+        const trackOuterR = radius * 0.96;
+        const trackInnerR = radius * 0.72;
+        const trackMidR = radius * 0.84;
+        const dialR = radius * 0.69;
+
+        // 1. Grass infield / outer stadium rim
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, outerGrassR, 0, Math.PI * 2);
+        ctx.fillStyle = '#dcfce7';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#86efac';
+        ctx.stroke();
+        ctx.restore();
+
+        // 2. Red & White Racing Kerbs around outer edge of track
+        const kerbSegments = 48;
+        for (let i = 0; i < kerbSegments; i++) {
+          const a1 = (i / kerbSegments) * Math.PI * 2 - Math.PI / 2;
+          const a2 = ((i + 1) / kerbSegments) * Math.PI * 2 - Math.PI / 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, trackOuterR + 4, a1, a2);
+          ctx.strokeStyle = i % 2 === 0 ? '#ef4444' : '#ffffff';
+          ctx.lineWidth = 7;
+          ctx.stroke();
+        }
+
+        // 3. Asphalt Circular Racetrack (Minute Track)
+        ctx.beginPath();
+        ctx.arc(cx, cy, trackMidR, 0, Math.PI * 2);
+        ctx.strokeStyle = '#334155';
+        ctx.lineWidth = trackOuterR - trackInnerR;
+        ctx.stroke();
+
+        // Dashed Center Lane Line
+        ctx.save();
+        ctx.setLineDash([8, 8]);
+        ctx.beginPath();
+        ctx.arc(cx, cy, trackMidR, 0, Math.PI * 2);
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+        ctx.restore();
+
+        // 4. Progress Sector Glow (from 12 o'clock to current minute car)
+        const mod60 = ((state.rawMinutes % 60) + 60) % 60;
+        if (mod60 > 0.2) {
+          const startA = -Math.PI / 2;
+          const endA = startA + (mod60 / 60) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(cx, cy, trackMidR, startA, endA);
+          ctx.strokeStyle = 'rgba(56, 189, 248, 0.38)';
+          ctx.lineWidth = (trackOuterR - trackInnerR) * 0.72;
+          ctx.stroke();
+        }
+
+        // 5. Checkered Start / Finish Line at 12 o'clock
+        ctx.save();
+        ctx.translate(cx, cy - trackMidR);
+        const sq = Math.max(4, Math.floor((trackOuterR - trackInnerR) / 6));
+        const halfH = (trackOuterR - trackInnerR) / 2;
+        for (let row = 0; row < 6; row++) {
+          for (let col = 0; col < 2; col++) {
+            ctx.fillStyle = (row + col) % 2 === 0 ? '#ffffff' : '#0f172a';
+            ctx.fillRect(-sq + col * sq, -halfH + row * sq, sq, sq);
+          }
+        }
+        ctx.restore();
+
+        // 6. Optional Target Hint Beacon (after 2 wrong attempts in challenge mode)
+        if (state.mode !== 'free' && state.showTargetBeacon) {
+          const targetMinAngle = (state.targetMinute / 60) * Math.PI * 2 - Math.PI / 2;
+          const bx = cx + Math.cos(targetMinAngle) * trackMidR;
+          const by = cy + Math.sin(targetMinAngle) * trackMidR;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(bx, by, 18, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(250, 204, 21, 0.55)';
+          ctx.fill();
+          ctx.lineWidth = 3;
+          ctx.strokeStyle = '#eab308';
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        // 7. Inner Clock Face Dial
+        ctx.beginPath();
+        ctx.arc(cx, cy, dialR, 0, Math.PI * 2);
+        ctx.fillStyle = '#ffffff';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.stroke();
+
+        // Inner Hour Track Ring (Subtle blue guide for short hand)
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius * 0.46, 0, Math.PI * 2);
+        ctx.strokeStyle = '#eff6ff';
+        ctx.lineWidth = 10;
+        ctx.stroke();
+
+        // 8. 60 Minute Ticks + Optional Outer Minute Labels (00, 05, 10...)
+        for (let m = 0; m < 60; m++) {
+          const angle = (m / 60) * Math.PI * 2 - Math.PI / 2;
+          const isFive = m % 5 === 0;
+          const r1 = dialR - (isFive ? 11 : 6);
+          const r2 = dialR - 2;
+          ctx.beginPath();
+          ctx.moveTo(cx + Math.cos(angle) * r1, cy + Math.sin(angle) * r1);
+          ctx.lineTo(cx + Math.cos(angle) * r2, cy + Math.sin(angle) * r2);
+          ctx.strokeStyle = isFive ? '#ef4444' : '#94a3b8';
+          ctx.lineWidth = isFive ? 3 : 1.5;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+
+          if (isFive && state.showMinuteHints) {
+            const labelR = trackOuterR + (radius * 0.095);
+            const lx = cx + Math.cos(angle) * labelR;
+            const ly = cy + Math.sin(angle) * labelR;
+            ctx.save();
+            ctx.fillStyle = m === 0 ? '#dc2626' : '#475569';
+            ctx.font = '800 ' + Math.max(10, Math.round(radius * 0.068)) + 'px Inter, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(String(m).padStart(2, '0'), lx, ly);
+            ctx.restore();
+          }
+        }
+
+        // 9. Hour Numbers 1 to 12
+        const numR = dialR * 0.77;
+        const numFontSize = Math.max(15, Math.round(radius * 0.125));
+        for (let h = 1; h <= 12; h++) {
+          const angle = (h / 12) * Math.PI * 2 - Math.PI / 2;
+          const nx = cx + Math.cos(angle) * numR;
+          const ny = cy + Math.sin(angle) * numR;
+
+          ctx.save();
+          // Soft highlight behind current hour
+          const norm = getNormalizedTime(state.rawMinutes);
+          if (norm.hour === h) {
+            ctx.beginPath();
+            ctx.arc(nx, ny, numFontSize * 0.72, 0, Math.PI * 2);
+            ctx.fillStyle = '#dbeafe';
+            ctx.fill();
+          }
+          ctx.fillStyle = h === 12 ? '#dc2626' : '#1e293b';
+          ctx.font = '900 ' + numFontSize + 'px "Noto Sans TC", Inter, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.fillText(String(h), nx, ny + 1);
+          ctx.restore();
+        }
+
+        // 10. Tire Trail behind the racing car while dragging
+        if (state.tireTrail.length > 1) {
+          for (let i = 0; i < state.tireTrail.length; i++) {
+            const pt = state.tireTrail[i];
+            const alpha = ((i + 1) / state.tireTrail.length) * 0.45;
+            ctx.beginPath();
+            ctx.arc(pt.x, pt.y, 4 + i * 0.35, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(251, 191, 36, ' + alpha.toFixed(2) + ')';
+            ctx.fill();
+          }
+        }
+
+        // 11. Draw Hour Hand (Blue Chunky Short Arrow)
+        const hourPos = getHourHandPos(state.rawMinutes);
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(hourPos.angle);
+
+        // Blue hand shaft
+        ctx.beginPath();
+        ctx.moveTo(-10, 0);
+        ctx.lineTo(hourPos.hourR - 10, 0);
+        ctx.strokeStyle = '#2563eb';
+        ctx.lineWidth = Math.max(8, radius * 0.055);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+
+        // Arrowhead tip
+        ctx.fillStyle = '#1d4ed8';
+        ctx.beginPath();
+        ctx.moveTo(hourPos.hourR + 7, 0);
+        ctx.lineTo(hourPos.hourR - 12, -10);
+        ctx.lineTo(hourPos.hourR - 12, 10);
+        ctx.closePath();
+        ctx.fill();
+
+        // White highlight stripe on hour hand
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(hourPos.hourR - 15, 0);
+        ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+        ctx.restore();
+
+        // 12. Draw Minute Hand Line connecting Center to Racing Car
+        const carPos = getMinuteCarPos(state.rawMinutes);
+        const theme = CAR_THEMES[state.carColor];
+        ctx.save();
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.lineTo(carPos.x, carPos.y);
+        ctx.strokeStyle = theme.body;
+        ctx.lineWidth = Math.max(4, radius * 0.026);
+        ctx.lineCap = 'round';
+        ctx.stroke();
+        ctx.restore();
+
+        // 13. Center Hub Cap
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.max(9, radius * 0.065), 0, Math.PI * 2);
+        ctx.fillStyle = '#0f172a';
+        ctx.fill();
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+        ctx.beginPath();
+        ctx.arc(cx, cy, Math.max(4, radius * 0.028), 0, Math.PI * 2);
+        ctx.fillStyle = '#facc15';
+        ctx.fill();
+        ctx.restore();
+
+        // 14. Draw the Draggable Racing Car on the Outer Track!
+        // Heading is tangent to the circle (clockwise = angle + PI/2, counterclockwise = angle - PI/2)
+        const carHeading = carPos.angle + (state.dragDirection >= 0 ? Math.PI / 2 : -Math.PI / 2);
+        const carScale = Math.max(0.82, radius / 185);
+        drawRacingCar(carPos.x, carPos.y, carHeading, theme, carScale);
+      }
+
+      // ==========================================
+      // 7. UI Readout Sync
+      // ==========================================
+      function updateReadouts() {
+        const norm = getNormalizedTime(state.rawMinutes);
+        elDigitalHour.textContent = String(norm.hour).padStart(2, '0');
+        elDigitalMinute.textContent = String(norm.minute).padStart(2, '0');
+        elChineseTime.textContent = formatChineseTime(norm.hour, norm.minute);
+
+        elExplainHour.textContent = '指住 ' + norm.hour + ' 點' + (norm.minute >= 25 ? '過少少' : '');
+        if (norm.minute === 0) {
+          elExplainMinute.textContent = '起點 12（00分）';
+        } else if (norm.minute === 30) {
+          elExplainMinute.textContent = '半圈到 6（30分）';
+        } else {
+          elExplainMinute.textContent = '跑咗 ' + norm.minute + ' 分鐘';
+        }
+
+        elLapBadge.textContent = '🏁 已跑圈數：' + Math.abs(state.laps) + ' 圈';
+      }
+
+      function setRawMinutes(newRawMins, playAudio) {
+        state.rawMinutes = newRawMins;
+
+        // Track full laps (every time we cross a multiple of 60)
+        const currentLapIndex = Math.floor(state.rawMinutes / 60);
+        if (currentLapIndex !== state.lastLapIndex) {
+          state.laps += (currentLapIndex - state.lastLapIndex);
+          state.lastLapIndex = currentLapIndex;
+          if (playAudio) {
+            playLapChime();
+          }
+        }
+
+        const roundedMin = Math.round(state.rawMinutes);
+        if (roundedMin !== state.lastTickMinute) {
+          state.lastTickMinute = roundedMin;
+          if (playAudio && roundedMin % 5 === 0) {
+            playTickSound(roundedMin % 15 === 0);
+          }
+        }
+
+        updateReadouts();
+        drawClock();
+      }
+
+      // ==========================================
+      // 8. Pointer / Touch Drag Mechanics
+      // ==========================================
+      function getPointerPos(evt) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+          x: evt.clientX - rect.left,
+          y: evt.clientY - rect.top
+        };
+      }
+
+      function getClockAngle(x, y) {
+        // Angle where 12 o'clock is 0, increasing clockwise [0, 2*PI)
+        let a = Math.atan2(y - cy, x - cx) + Math.PI / 2;
+        if (a < 0) a += Math.PI * 2;
+        return a;
+      }
+
+      function normalizeDeltaAngle(dA) {
+        let d = dA;
+        while (d > Math.PI) d -= Math.PI * 2;
+        while (d <= -Math.PI) d += Math.PI * 2;
+        return d;
+      }
+
+      function handlePointerDown(evt) {
+        if (state.isCelebrating) return;
+        ensureAudio();
+        stopAutoDrive();
+
+        const pos = getPointerPos(evt);
+        const carPos = getMinuteCarPos(state.rawMinutes);
+        const hourPos = getHourHandPos(state.rawMinutes);
+
+        const distCar = Math.hypot(pos.x - carPos.x, pos.y - carPos.y);
+        const distHour = Math.hypot(pos.x - hourPos.x, pos.y - hourPos.y);
+        const distCenter = Math.hypot(pos.x - cx, pos.y - cy);
+
+        // Generous hit-boxes for kindergarten fingers
+        if (distCar <= 46) {
+          state.draggingTarget = 'minute';
+        } else if (distHour <= 36 && distCenter < radius * 0.62) {
+          state.draggingTarget = 'hour';
+        } else if (distCenter >= radius * 0.58 && distCenter <= radius * 1.08) {
+          // Tapping anywhere on the outer racing track steers the car smoothly there
+          state.draggingTarget = 'minute';
+          const tapAngle = getClockAngle(pos.x, pos.y);
+          const currentMinAngle = ((((state.rawMinutes % 60) + 60) % 60) / 60) * Math.PI * 2;
+          const dA = normalizeDeltaAngle(tapAngle - currentMinAngle);
+          state.dragDirection = dA >= 0 ? 1 : -1;
+          setRawMinutes(state.rawMinutes + (dA / (Math.PI * 2)) * 60, true);
+        } else {
+          return;
+        }
+
+        state.lastAngle = getClockAngle(pos.x, pos.y);
+        state.tireTrail = [];
+        try {
+          canvas.setPointerCapture(evt.pointerId);
+        } catch (e) {}
+        drawClock();
+      }
+
+      function handlePointerMove(evt) {
+        if (!state.draggingTarget) return;
+        const pos = getPointerPos(evt);
+        const currAngle = getClockAngle(pos.x, pos.y);
+        const dA = normalizeDeltaAngle(currAngle - state.lastAngle);
+
+        if (Math.abs(dA) > 0.002) {
+          state.dragDirection = dA >= 0 ? 1 : -1;
+          if (state.draggingTarget === 'minute') {
+            const dMins = (dA / (Math.PI * 2)) * 60;
+            setRawMinutes(state.rawMinutes + dMins, true);
+            const carPos = getMinuteCarPos(state.rawMinutes);
+            state.tireTrail.push({ x: carPos.x, y: carPos.y });
+            if (state.tireTrail.length > 12) state.tireTrail.shift();
+          } else if (state.draggingTarget === 'hour') {
+            const dMins = (dA / (Math.PI * 2)) * 720;
+            setRawMinutes(state.rawMinutes + dMins, true);
+          }
+          state.lastAngle = currAngle;
+        }
+      }
+
+      function handlePointerUp(evt) {
+        if (!state.draggingTarget) return;
+        const target = state.draggingTarget;
+        state.draggingTarget = null;
+        state.tireTrail = [];
+        try {
+          canvas.releasePointerCapture(evt.pointerId);
+        } catch (e) {}
+
+        // Gentle magnetic snap so little hands land cleanly on target minutes
+        if (target === 'minute') {
+          const snapStep = state.mode === 'free' ? 1 : 5;
+          const snapped = Math.round(state.rawMinutes / snapStep) * snapStep;
+          setRawMinutes(snapped, false);
+        } else if (target === 'hour') {
+          const snapped = Math.round(state.rawMinutes / 5) * 5;
+          setRawMinutes(snapped, false);
+        }
+        drawClock();
+      }
+
+      canvas.addEventListener('pointerdown', handlePointerDown);
+      canvas.addEventListener('pointermove', handlePointerMove);
+      canvas.addEventListener('pointerup', handlePointerUp);
+      canvas.addEventListener('pointercancel', handlePointerUp);
+
+      // ==========================================
+      // 9. Auto-Drive Demo (Free Mode)
+      // ==========================================
+      function stopAutoDrive() {
+        if (state.autoFrameId) {
+          cancelAnimationFrame(state.autoFrameId);
+          state.autoFrameId = null;
+        }
+        state.autoDriving = false;
+        iconAuto.textContent = '▶';
+        lblAuto.textContent = '自動跑圈示範';
+        btnAutoDrive.classList.remove('bg-amber-500', 'hover:bg-amber-600');
+        btnAutoDrive.classList.add('bg-emerald-500', 'hover:bg-emerald-600');
+      }
+
+      function autoDriveLoop(timestamp) {
+        if (!state.autoDriving) return;
+        if (!state.lastFrameTime) state.lastFrameTime = timestamp;
+        const dt = Math.min((timestamp - state.lastFrameTime) / 1000, 0.1);
+        state.lastFrameTime = timestamp;
+
+        state.dragDirection = 1;
+        // 1 full lap (60 minutes) every 6 seconds
+        setRawMinutes(state.rawMinutes + dt * 10, true);
+        state.autoFrameId = requestAnimationFrame(autoDriveLoop);
+      }
+
+      btnAutoDrive.addEventListener('click', function () {
+        ensureAudio();
+        if (state.autoDriving) {
+          stopAutoDrive();
+        } else {
+          state.autoDriving = true;
+          state.lastFrameTime = 0;
+          iconAuto.textContent = '⏸';
+          lblAuto.textContent = '暫停示範';
+          btnAutoDrive.classList.remove('bg-emerald-500', 'hover:bg-emerald-600');
+          btnAutoDrive.classList.add('bg-amber-500', 'hover:bg-amber-600');
+          state.autoFrameId = requestAnimationFrame(autoDriveLoop);
+        }
+      });
+
+      // ==========================================
+      // 10. Challenge Mode Logic
+      // ==========================================
+      function generateQuestion() {
+        const prevH = state.targetHour;
+        const prevM = state.targetMinute;
+        let h = 1;
+        let m = 0;
+
+        for (let tries = 0; tries < 10; tries++) {
+          h = Math.floor(Math.random() * 12) + 1;
+          if (state.mode === 'easy') {
+            m = 0;
+          } else if (state.mode === 'medium') {
+            m = Math.random() < 0.65 ? 30 : 0;
+          } else {
+            // Hard: any 5-minute interval
+            m = Math.floor(Math.random() * 12) * 5;
+          }
+          if (h !== prevH || m !== prevM) break;
+        }
+
+        state.targetHour = h;
+        state.targetMinute = m;
+        state.attemptsOnCurrent = 0;
+        state.showTargetBeacon = false;
+        state.isCelebrating = false;
+
+        // Place car at a nearby-but-different starting time so kids enjoy driving
+        const startHour = ((h + 9) % 12) + 1; // 2 hours before target
+        state.rawMinutes = (startHour % 12) * 60;
+        state.lastLapIndex = Math.floor(state.rawMinutes / 60);
+        state.lastTickMinute = Math.round(state.rawMinutes);
+        state.dragDirection = 1;
+
+        renderMissionUI();
+        updateReadouts();
+        drawClock();
+      }
+
+      function renderMissionUI() {
+        const levelNames = {
+          easy: '⭐ 初級賽道（整點）',
+          medium: '⭐⭐ 中級賽道（整點與半點）',
+          hard: '🏆 高級賽道（每5分鐘）'
+        };
+        elMissionLevelBadge.textContent = levelNames[state.mode] || '';
+        elMissionQNum.textContent = String(state.questionIndex + 1);
+        elMissionScore.textContent = String(state.score);
+        elMissionProgressBar.style.width = (((state.questionIndex + 1) / TOTAL_QUESTIONS) * 100) + '%';
+
+        const zh = formatChineseTime(state.targetHour, state.targetMinute);
+        elTargetTimeZh.textContent = zh;
+        elTargetTimeDigital.textContent = formatDigital(state.targetHour, state.targetMinute);
+
+        elFeedbackBox.className = 'mt-3 min-h-[48px] rounded-2xl bg-white/95 text-slate-700 px-3.5 py-2.5 text-sm font-bold flex items-center justify-center text-center shadow-inner';
+        elFeedbackBox.textContent = '拉動賽車調好時鐘，然後按下面綠色掣衝過終點！';
+        btnCheckAnswer.disabled = false;
+        btnCheckAnswer.classList.remove('opacity-50');
+      }
+
+      function checkAnswer() {
+        if (state.isCelebrating || state.mode === 'free') return;
+        ensureAudio();
+
+        const norm = getNormalizedTime(state.rawMinutes);
+        const isCorrect = (norm.hour === state.targetHour && norm.minute === state.targetMinute);
+
+        if (isCorrect) {
+          state.isCelebrating = true;
+          const pts = state.attemptsOnCurrent === 0 ? 20 : 10;
+          state.score += pts;
+          elMissionScore.textContent = String(state.score);
+
+          elFeedbackBox.className = 'mt-3 min-h-[48px] rounded-2xl bg-emerald-100 text-emerald-900 border-2 border-emerald-400 px-3.5 py-2.5 text-sm font-black flex items-center justify-center text-center shadow-inner';
+          elFeedbackBox.textContent = '🎉 好叻呀！完全正確！（+' + pts + ' 分）';
+          btnCheckAnswer.disabled = true;
+          btnCheckAnswer.classList.add('opacity-50');
+
+          playSuccessFanfare();
+          launchConfetti({ particleCount: 70, origin: { y: 0.65 } });
+
+          clearTimeout(state.nextQuestionTimer);
+          state.nextQuestionTimer = setTimeout(function () {
+            state.questionIndex += 1;
+            if (state.questionIndex >= TOTAL_QUESTIONS) {
+              showVictoryModal();
+            } else {
+              generateQuestion();
+            }
+          }, 1500);
+        } else {
+          state.attemptsOnCurrent += 1;
+          playRetrySound();
+
+          let hint = '';
+          if (norm.minute !== state.targetMinute && norm.hour !== state.targetHour) {
+            hint = '加油！再睇清楚：藍色短針要指住 ' + state.targetHour + '，紅色賽車要停喺 ' + String(state.targetMinute).padStart(2, '0') + ' 分！';
+          } else if (norm.hour !== state.targetHour) {
+            hint = '紅色賽車停啱位喇！不過藍色短針（時針）要指住 ' + state.targetHour + ' 點，試下再跑多幾圈！';
+          } else {
+            const clockNum = state.targetMinute === 0 ? '12' : String(state.targetMinute / 5);
+            hint = '藍色短針啱喇！紅色賽車（分針）要開到數字 ' + clockNum + '（' + String(state.targetMinute).padStart(2, '0') + ' 分）先啱呀！';
+          }
+
+          if (state.attemptsOnCurrent >= 2) {
+            state.showTargetBeacon = true;
+            hint += '（已為你亮起黃色提示燈💡）';
+            drawClock();
+          }
+
+          elFeedbackBox.className = 'mt-3 min-h-[48px] rounded-2xl bg-amber-100 text-amber-950 border-2 border-amber-400 px-3.5 py-2.5 text-sm font-bold flex items-center justify-center text-center shadow-inner';
+          elFeedbackBox.textContent = '💪 ' + hint;
+        }
+      }
+
+      function showVictoryModal() {
+        elVictoryScoreText.textContent = state.score + ' 分';
+        elVictorySummary.textContent = '你成功完成全部 ' + TOTAL_QUESTIONS + ' 條時鐘賽道任務，係真正嘅小小時間賽車手！';
+        elVictoryModal.classList.remove('hidden');
+        elVictoryModal.classList.add('flex');
+        launchConfetti({ particleCount: 120, origin: { y: 0.55 } });
+      }
+
+      function hideVictoryModal() {
+        elVictoryModal.classList.add('hidden');
+        elVictoryModal.classList.remove('flex');
+      }
+
+      // ==========================================
+      // 11. Mode Switching & Controls
+      // ==========================================
+      function switchMode(newMode) {
+        stopAutoDrive();
+        clearTimeout(state.nextQuestionTimer);
+        hideVictoryModal();
+        state.mode = newMode;
+        state.isCelebrating = false;
+        state.showTargetBeacon = false;
+
+        modeButtons.forEach(function (btn) {
+          const active = btn.dataset.mode === newMode;
+          if (active) {
+            btn.classList.remove('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+            btn.classList.add('bg-sky-500', 'text-white', 'shadow');
+          } else {
+            btn.classList.remove('bg-sky-500', 'text-white', 'shadow');
+            btn.classList.add('bg-slate-100', 'text-slate-600', 'hover:bg-slate-200');
+          }
+        });
+
+        if (newMode === 'free') {
+          elMissionCard.classList.add('hidden');
+          elFreeControls.classList.remove('hidden');
+          elLiveClockTitle.textContent = '現在賽車時鐘顯示';
+          updateReadouts();
+          drawClock();
+        } else {
+          elMissionCard.classList.remove('hidden');
+          elFreeControls.classList.add('hidden');
+          elLiveClockTitle.textContent = '你依家調緊嘅時間';
+          state.questionIndex = 0;
+          state.score = 0;
+          state.laps = 0;
+          generateQuestion();
+        }
+      }
+
+      modeButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          ensureAudio();
+          switchMode(btn.dataset.mode);
+        });
+      });
+
+      carButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          ensureAudio();
+          state.carColor = btn.dataset.car;
+          carButtons.forEach(function (b) {
+            const isSel = b.dataset.car === state.carColor;
+            b.classList.toggle('border-slate-800', isSel);
+            b.classList.toggle('scale-110', isSel);
+            b.classList.toggle('border-white', !isSel);
+          });
+          playTickSound(true);
+          drawClock();
+        });
+      });
+
+      stepButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          ensureAudio();
+          stopAutoDrive();
+          const mins = parseInt(btn.dataset.step, 10) || 0;
+          state.dragDirection = 1;
+          setRawMinutes(state.rawMinutes + mins, true);
+        });
+      });
+
+      btnResetClock.addEventListener('click', function () {
+        ensureAudio();
+        stopAutoDrive();
+        state.laps = 0;
+        state.lastLapIndex = 0;
+        state.lastTickMinute = 0;
+        state.dragDirection = 1;
+        setRawMinutes(0, false);
+        playTickSound(true);
+      });
+
+      btnCheckAnswer.addEventListener('click', checkAnswer);
+
+      btnSpeakCurrent.addEventListener('click', function () {
+        ensureAudio();
+        const norm = getNormalizedTime(state.rawMinutes);
+        speakText('依家係' + formatChineseTime(norm.hour, norm.minute));
+      });
+
+      btnSpeakTarget.addEventListener('click', function () {
+        ensureAudio();
+        speakText('請把賽車開到' + formatChineseTime(state.targetHour, state.targetMinute));
+      });
+
+      btnToggleMinutes.addEventListener('click', function () {
+        state.showMinuteHints = !state.showMinuteHints;
+        lblMinutesToggle.textContent = state.showMinuteHints ? '分鐘提示：開' : '分鐘提示：關';
+        btnToggleMinutes.classList.toggle('bg-amber-100', state.showMinuteHints);
+        btnToggleMinutes.classList.toggle('text-amber-800', state.showMinuteHints);
+        btnToggleMinutes.classList.toggle('bg-slate-100', !state.showMinuteHints);
+        btnToggleMinutes.classList.toggle('text-slate-500', !state.showMinuteHints);
+        drawClock();
+      });
+
+      btnToggleSound.addEventListener('click', function () {
+        state.soundEnabled = !state.soundEnabled;
+        iconSound.textContent = state.soundEnabled ? '🔊' : '🔇';
+        lblSound.textContent = state.soundEnabled ? '音效開' : '靜音';
+        btnToggleSound.classList.toggle('bg-sky-100', state.soundEnabled);
+        btnToggleSound.classList.toggle('text-sky-800', state.soundEnabled);
+        btnToggleSound.classList.toggle('bg-slate-100', !state.soundEnabled);
+        btnToggleSound.classList.toggle('text-slate-500', !state.soundEnabled);
+      });
+
+      btnPlayAgain.addEventListener('click', function () {
+        ensureAudio();
+        switchMode(state.mode);
+      });
+
+      btnBackFree.addEventListener('click', function () {
+        ensureAudio();
+        switchMode('free');
+      });
+
+      // ==========================================
+      // 12. Initialization
+      // ==========================================
+      window.addEventListener('resize', resizeCanvas);
+      window.addEventListener('load', function () {
+        updateReadouts();
+        resizeCanvas();
+      });
+    })();
+  </script>
+</body>
+</html>
